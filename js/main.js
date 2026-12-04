@@ -1,14 +1,28 @@
+let continuar;
 
-const nombreCliente = prompt("Ingrese su nombre:");
+do{
 
-const horasTrabajo = parseInt(prompt("Ingrese la cantidad de horas de trabajo:"));
+    const nombreCliente = prompt("Ingrese su nombre:");
 
-const precioHora = parseFloat(prompt("Ingrese el precio por hora:"));
+    const horasTrabajo = parseFloat(prompt("Ingrese la cantidad de horas trabajadas:"));
 
-const presupuestoTotal = horasTrabajo * precioHora;
+    const precioHora = parseFloat(prompt("Ingrese el precio por hora:"));
 
-const mensaje = "Hola " + nombreCliente + ", el presupuesto total es: $" + presupuestoTotal;
+    if(isNaN(horasTrabajo) || horasTrabajo <= 0){
+        alert("Ingreae una cantidad de horas validas");
+    }else if(isNaN(precioHora) || precioHora <= 0){
+        alert("Ingrese un precio por hora valido");
+    }else{
+        const presupuestoTotal = horasTrabajo * precioHora;
 
-alert(mensaje);
+        const mensaje = "Hola" + nombreCliente + ", el presupuesto totla es: $" + presupuestoTotal;
 
-console.log(mensaje);
+        alert(mensaje);
+    
+        console.log(mensaje);
+    }
+
+    continuar = prompt("¿Deseqa realizar otra cotización? (si/no)");
+
+
+} while(continuar == "si");

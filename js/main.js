@@ -1,28 +1,40 @@
+
+function solicitarDatos(mensaje) {
+    return prompt(mensaje);
+}
+
+const calcularPresupuesto = (horas, precio) => {
+    return horas * precio;
+};
+
+const mostrarResultado = function(nombre, total) {
+    const mensaje = "Hola " + nombre + ", el presupuesto total es: $" + total;
+
+    alert(mensaje);
+    console.log(mensaje);
+};
+
 let continuar;
 
-do{
+do {
+    const nombreCliente = solicitarDatos("Ingrese su nombre:");
 
-    const nombreCliente = prompt("Ingrese su nombre:");
+    const horasTrabajo = parseFloat(solicitarDatos("Ingrese la cantidad de horas trabajadas:"));
 
-    const horasTrabajo = parseFloat(prompt("Ingrese la cantidad de horas trabajadas:"));
+    const precioHora = parseFloat(solicitarDatos("Ingrese el precio por hora:"));
 
-    const precioHora = parseFloat(prompt("Ingrese el precio por hora:"));
+    if (isNaN(horasTrabajo) || horasTrabajo <= 0) {
+        alert("Ingrese una cantidad de horas validas");
 
-    if(isNaN(horasTrabajo) || horasTrabajo <= 0){
-        alert("Ingreae una cantidad de horas validas");
-    }else if(isNaN(precioHora) || precioHora <= 0){
+    } else if (isNaN(precioHora) || precioHora <= 0) {
         alert("Ingrese un precio por hora valido");
-    }else{
-        const presupuestoTotal = horasTrabajo * precioHora;
 
-        const mensaje = "Hola" + nombreCliente + ", el presupuesto totla es: $" + presupuestoTotal;
+    } else {
+        const presupuestoTotal = calcularPresupuesto(horasTrabajo, precioHora);
 
-        alert(mensaje);
-    
-        console.log(mensaje);
+        mostrarResultado(nombreCliente, presupuestoTotal);
     }
 
-    continuar = prompt("¿Deseqa realizar otra cotización? (si/no)");
+    continuar = prompt("¿Desea realizar otra cotización? (si/no)");
 
-
-} while(continuar == "si");
+} while (continuar === "si");
